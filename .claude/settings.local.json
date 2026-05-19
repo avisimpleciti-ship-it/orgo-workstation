@@ -21,7 +21,9 @@
       "Bash(curl -s http://localhost:3000/)",
       "Bash(pkill -f \"electron.*--no-sandbox\")",
       "Bash(pkill -9 electron npm concurrently)",
-      "Bash(curl -s http://localhost:3000/static/js/bundle.js)"
+      "Bash(curl -s http://localhost:3000/static/js/bundle.js)",
+      "Bash(google-chrome --headless=new --disable-gpu --screenshot --window-size=1200,800 http://localhost:3000)",
+      "Bash(mv screenshot.png /tmp/chrome-screenshot-fixed.png)"
     ]
   }
 }
