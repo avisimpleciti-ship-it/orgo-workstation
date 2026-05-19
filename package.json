@@ -8,10 +8,11 @@
   "author": "Orgo Team",
   "license": "MIT",
   "scripts": {
-    "start": "concurrently \"npm run react-dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "start": "concurrently \"npm run react-dev\" \"wait-on http://localhost:3000 && npm run electron\"",
     "react-dev": "react-scripts start",
     "react-build": "react-scripts build",
-    "electron": "electron .",
+    "electron": "electron . --no-sandbox",
+    "electron-dev": "electron . --enable-logging",
     "build": "npm run react-build && electron-builder",
     "build:mac": "npm run react-build && electron-builder --mac",
     "build:win": "npm run react-build && electron-builder --win",

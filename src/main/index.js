@@ -13,7 +13,7 @@ let discoveryEngine;
 let configStore;
 
 function createWindow() {
-  mainWindow = new BrowserWindow({
+  const options = {
     width: 1200,
     height: 800,
     minWidth: 800,
@@ -24,7 +24,14 @@ function createWindow() {
       contextIsolation: true,
       enableRemoteModule: false,
     },
-  });
+  };
+
+  // On Linux, use --no-sandbox for development
+  if (process.platform === 'linux' && isDev) {
+    options.sandbox = false;
+  }
+
+  mainWindow = new BrowserWindow(options);
 
   const startUrl = isDev
     ? 'http://localhost:3000'
