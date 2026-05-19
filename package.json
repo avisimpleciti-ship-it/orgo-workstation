@@ -4,6 +4,7 @@
   "description": "Local-first desktop app for managing Hermes agents across Orgo VPS instances",
   "main": "src/main/index.js",
   "homepage": "./",
+  "proxy": "http://localhost:3000",
   "author": "Orgo Team",
   "license": "MIT",
   "scripts": {
@@ -62,5 +63,17 @@
         "portable"
       ]
     }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   }
 }
