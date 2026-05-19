@@ -1,0 +1,86 @@
+.signal-panel {
+  background: #1a1f3a;
+  border: 1px solid #2d3748;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.signal-header {
+  margin-bottom: 1rem;
+}
+
+.signal-header h4 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.signal-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.signal-btn {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.signal-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.signal-btn.confirm {
+  background: rgba(248, 81, 73, 0.15);
+  animation: pulse-alert 0.5s ease-in-out;
+}
+
+@keyframes pulse-alert {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.signal-icon {
+  font-size: 1.5rem;
+}
+
+.signal-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.signal-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 0.375rem;
+  font-size: 0.8rem;
+  color: #56d364;
+}
+
+.status-icon {
+  font-weight: bold;
+}
+
+.status-text {
+  flex: 1;
+}

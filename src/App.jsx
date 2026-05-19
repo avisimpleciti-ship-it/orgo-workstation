@@ -2,7 +2,7 @@ import React, { useEffect, useCallback } from 'react';
 import { useStore } from './store';
 import TitleBar from './components/TitleBar';
 import VpsList from './components/VpsList';
-import AgentList from './components/AgentList';
+import Dashboard from './components/Dashboard';
 import ActivityFeed from './components/ActivityFeed';
 import AddVpsDialog from './components/AddVpsDialog';
 import './App.css';
@@ -135,12 +135,13 @@ export default function App() {
         <main className="main-content">
           {selectedVps ? (
             <>
-              <div>
-                <AgentList
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                <Dashboard
                   vps={selectedVps}
                   agents={selectedAgents}
                   isDiscovering={isDiscoveringSelected}
                   onRefresh={() => window.electronAPI.refreshAgents(ui.selected_vps)}
+                  onAgentDelete={() => {}}
                 />
               </div>
               <ActivityFeed />

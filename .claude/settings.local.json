@@ -5,7 +5,9 @@
       "Bash(npm install *)",
       "Bash(git add *)",
       "Bash(git commit -m 'Phase 1: Initial Electron app structure with SSH manager, discovery engine, and React UI *)",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000)"
     ]
   }
 }
