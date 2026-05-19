@@ -6,7 +6,6 @@ export default function AddVpsDialog({ onAdd, onCancel }) {
   const [form, setForm] = useState({
     alias: '',
     host: '',
-    port: '22',
     username: 'orgo',
     key_path: '',
     password: '',
@@ -28,9 +27,6 @@ export default function AddVpsDialog({ onAdd, onCancel }) {
     const newErrors = {};
     if (!form.alias.trim()) newErrors.alias = 'Alias is required';
     if (!form.host.trim()) newErrors.host = 'Host is required';
-    if (!form.port || parseInt(form.port) < 1 || parseInt(form.port) > 65535) {
-      newErrors.port = 'Port must be between 1 and 65535';
-    }
     if (!form.username.trim()) newErrors.username = 'Username is required';
 
     if (authMethod === 'ssh-key') {
@@ -52,7 +48,7 @@ export default function AddVpsDialog({ onAdd, onCancel }) {
     try {
       const result = await window.electronAPI.testConnection({
         host: form.host,
-        port: form.port,
+        port: 22,
         username: form.username,
         auth_method: authMethod,
         key_path: authMethod === 'ssh-key' ? form.key_path : '',
@@ -82,7 +78,7 @@ export default function AddVpsDialog({ onAdd, onCancel }) {
       await onAdd({
         alias: form.alias,
         host: form.host,
-        port: form.port,
+        port: 22,
         username: form.username,
         auth_method: authMethod,
         key_path: authMethod === 'ssh-key' ? form.key_path : '',
@@ -97,8 +93,14 @@ export default function AddVpsDialog({ onAdd, onCancel }) {
     }
   };
 
+  const handleOverlayClick = (e) => {
+    if (e.target === e.currentTarget) {
+      onCancel();
+    }
+  };
+
   return (
-    <div className="modal-overlay">
+    <div className="modal-overlay" onClick={handleOverlayClick}>
       <div className="modal">
         <h2>Add Orgo VPS</h2>
 
@@ -133,33 +135,17 @@ export default function AddVpsDialog({ onAdd, onCancel }) {
               {errors.host && <p className="error-message">{errors.host}</p>}
             </div>
 
-            <div className="form-row">
-              <div className={`form-group ${errors.port ? 'error' : ''}`}>
-                <label htmlFor="port">Port</label>
-                <input
-                  id="port"
-                  name="port"
-                  type="number"
-                  min="1"
-                  max="65535"
-                  value={form.port}
-                  onChange={handleInputChange}
-                />
-                {errors.port && <p className="error-message">{errors.port}</p>}
-              </div>
-
-              <div className={`form-group ${errors.username ? 'error' : ''}`}>
-                <label htmlFor="username">Username</label>
-                <input
-                  id="username"
-                  name="username"
-                  type="text"
-                  placeholder="e.g., orgo"
-                  value={form.username}
-                  onChange={handleInputChange}
-                />
-                {errors.username && <p className="error-message">{errors.username}</p>}
-              </div>
+            <div className={`form-group ${errors.username ? 'error' : ''}`}>
+              <label htmlFor="username">Username</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="e.g., orgo"
+                value={form.username}
+                onChange={handleInputChange}
+              />
+              {errors.username && <p className="error-message">{errors.username}</p>}
             </div>
           </div>
 

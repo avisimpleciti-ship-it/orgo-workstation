@@ -1,12 +1,14 @@
 import React, { useEffect, useCallback } from 'react';
 import { useStore } from './store';
+import TitleBar from './components/TitleBar';
 import VpsList from './components/VpsList';
 import AgentList from './components/AgentList';
+import ActivityFeed from './components/ActivityFeed';
 import AddVpsDialog from './components/AddVpsDialog';
 import './App.css';
 
 export default function App() {
-  const { vps, agents, ui, setVpsList, setVpsState, setVpsError, setAgents, selectVps, setDiscoveryInProgress, removeVps, openAddDialog, closeAddDialog } =
+  const { vps, agents, ui, setVpsList, setVpsState, setVpsError, setAgents, selectVps, setDiscoveryInProgress, removeVps, openAddDialog, closeAddDialog, addActivityEvent } =
     useStore();
 
   // Load VPS list on mount
@@ -18,13 +20,30 @@ export default function App() {
   useEffect(() => {
     const handleVpsStateChanged = (data) => {
       setVpsState(data.vps_id, data.state);
+      const vpsName = vps.list.find(v => v.id === data.vps_id)?.alias || 'Unknown';
+      addActivityEvent({
+        type: 'vps-state',
+        message: `${vpsName} is now ${data.state}`,
+        timestamp: new Date(),
+      });
       if (data.error) {
         setVpsError(data.vps_id, data.error);
+        addActivityEvent({
+          type: 'error',
+          message: `Error on ${vpsName}: ${data.error}`,
+          timestamp: new Date(),
+        });
       }
     };
 
     const handleAgentsDiscovered = (data) => {
       setAgents(data.vps_id, data.agents);
+      const vpsName = vps.list.find(v => v.id === data.vps_id)?.alias || 'Unknown';
+      addActivityEvent({
+        type: 'agent-discovered',
+        message: `Discovered ${data.agents.length} agents on ${vpsName}`,
+        timestamp: new Date(),
+      });
       setDiscoveryInProgress(data.vps_id, false);
     };
 
@@ -35,18 +54,13 @@ export default function App() {
     window.electronAPI.onVpsStateChanged(handleVpsStateChanged);
     window.electronAPI.onAgentsDiscovered(handleAgentsDiscovered);
     window.electronAPI.onDiscoveryProgress(handleDiscoveryProgress);
-
-    return () => {
-      // In a real app, you'd want to clean up listeners
-    };
-  }, [setVpsState, setVpsError, setAgents, setDiscoveryInProgress]);
+  }, [setVpsState, setVpsError, setAgents, setDiscoveryInProgress, vps.list, addActivityEvent]);
 
   const loadVpsList = useCallback(async () => {
     try {
       const result = await window.electronAPI.listVps();
       if (result.success) {
         setVpsList(result.vps_list);
-        // Set states for each VPS
         result.vps_list.forEach((vps) => {
           setVpsState(vps.id, vps.status);
         });
@@ -105,11 +119,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="header">
-        <h1>Orgo Workstation</h1>
-        <p className="subtitle">Local-First Agent Management</p>
-      </header>
-
+      <TitleBar />
       <div className="container">
         <aside className="sidebar">
           <VpsList
@@ -124,19 +134,21 @@ export default function App() {
 
         <main className="main-content">
           {selectedVps ? (
-            <AgentList
-              vps={selectedVps}
-              agents={selectedAgents}
-              isDiscovering={isDiscoveringSelected}
-              onRefresh={() => window.electronAPI.refreshAgents(ui.selected_vps)}
-            />
+            <>
+              <div>
+                <AgentList
+                  vps={selectedVps}
+                  agents={selectedAgents}
+                  isDiscovering={isDiscoveringSelected}
+                  onRefresh={() => window.electronAPI.refreshAgents(ui.selected_vps)}
+                />
+              </div>
+              <ActivityFeed />
+            </>
           ) : (
             <div className="empty-state">
-              <p>Select a VPS or add a new one to get started</p>
-              <button
-                className="btn btn-primary"
-                onClick={openAddDialog}
-              >
+              <p>Select a VPS from the list to view agents</p>
+              <button className="btn btn-primary" onClick={openAddDialog}>
                 Add VPS
               </button>
             </div>

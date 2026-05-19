@@ -10,19 +10,20 @@
   align-items: flex-start;
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #2d3748;
 }
 
 .agent-list-header h2 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.8rem;
-  color: #1a1a1a;
+  margin: 0;
+  font-size: 1.5rem;
+  color: #e2e8f0;
+  font-weight: 700;
 }
 
 .vps-connection-info {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #64748b;
+  margin: 0.5rem 0 0 0;
+  font-size: 0.8rem;
+  color: #6e7681;
   font-family: 'Courier New', monospace;
 }
 
@@ -32,11 +33,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #64748b;
-}
-
-.discovering-state .spinner {
-  margin-bottom: 1rem;
+  color: #8b949e;
+  gap: 1rem;
 }
 
 .no-agents {
@@ -45,35 +43,35 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #6e7681;
   text-align: center;
 }
 
 .no-agents p {
-  margin-bottom: 1.5rem;
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 0.95rem;
 }
 
 .agents-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.5rem;
   flex: 1;
   overflow-y: auto;
 }
 
 .agent-card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.75rem;
+  background: #1a1f3a;
+  border: 1px solid #2d3748;
+  border-radius: 0.5rem;
   padding: 1.5rem;
   transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .agent-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #10b981;
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.1);
   transform: translateY(-2px);
 }
 
@@ -83,24 +81,26 @@
   align-items: flex-start;
   margin-bottom: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #2d3748;
 }
 
 .agent-name {
   margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #1a1a1a;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e2e8f0;
 }
 
 .agent-status {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  background: #f1f5f9;
-  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #56d364;
   border-radius: 0.25rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
@@ -110,33 +110,33 @@
 
 .agent-details p {
   margin: 0.5rem 0;
-  font-size: 0.9rem;
-  color: #64748b;
+  font-size: 0.85rem;
+  color: #8b949e;
 }
 
 .agent-details strong {
-  color: #1a1a1a;
+  color: #e2e8f0;
   font-weight: 600;
 }
 
 .agent-details code {
-  background: #f8fafc;
-  padding: 0.1rem 0.4rem;
+  background: #0f1424;
+  padding: 0.2rem 0.4rem;
   border-radius: 0.25rem;
   font-family: 'Courier New', monospace;
-  font-size: 0.85rem;
-  color: #666;
+  font-size: 0.75rem;
+  color: #79c0ff;
   word-break: break-all;
 }
 
 .agent-created {
-  font-size: 0.85rem !important;
-  color: #94a3b8 !important;
+  font-size: 0.75rem !important;
+  color: #6e7681 !important;
 }
 
 .agent-warning {
-  background: #fef3c7;
-  border-left: 3px solid #f59e0b;
+  background: rgba(187, 128, 9, 0.1);
+  border-left: 2px solid #d4a574;
   padding: 0.75rem;
   border-radius: 0.25rem;
   margin-bottom: 1rem;
@@ -144,8 +144,8 @@
 
 .agent-warning p {
   margin: 0;
-  font-size: 0.85rem;
-  color: #92400e;
+  font-size: 0.8rem;
+  color: #d4a574;
 }
 
 .agent-actions {
@@ -153,7 +153,7 @@
   gap: 0.5rem;
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid #2d3748;
 }
 
 .agent-actions .btn {
@@ -163,7 +163,7 @@
 
 @media (max-width: 1024px) {
   .agents-grid {
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 }
 

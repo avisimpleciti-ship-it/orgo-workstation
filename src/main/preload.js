@@ -31,4 +31,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   removeAgentsDiscoveredListener: (callback) => {
     ipcRenderer.removeListener('agents:discovered', callback);
   },
+
+  // Window controls
+  minimizeWindow: () => ipcRenderer.invoke('minimize-window'),
+  maximizeWindow: () => ipcRenderer.invoke('maximize-window'),
+  closeWindow: () => ipcRenderer.invoke('close-window'),
 });

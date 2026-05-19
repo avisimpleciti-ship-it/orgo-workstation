@@ -1,5 +1,5 @@
 .vps-list {
-  padding: 1rem;
+  padding: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -9,13 +9,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  padding: 0 0 1rem 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #2d3748;
 }
 
 .vps-header h2 {
-  font-size: 1.1rem;
+  font-size: 0.75rem;
   margin: 0;
-  color: #1a1a1a;
+  color: #8b949e;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .vps-empty {
@@ -24,17 +29,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #6e7681;
   text-align: center;
+  padding: 2rem 1rem;
 }
 
 .vps-empty p {
-  margin: 0.5rem 0;
-}
-
-.vps-empty .hint {
-  font-size: 0.875rem;
-  color: #cbd5e1;
+  margin: 0;
+  font-size: 0.8rem;
 }
 
 .vps-items {
@@ -43,60 +45,107 @@
   margin: 0;
   overflow-y: auto;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .vps-item {
-  padding: 1rem;
-  margin-bottom: 0.75rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
+  padding: 0.875rem;
+  background: transparent;
+  border: 1px solid #2d3748;
+  border-radius: 0.375rem;
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .vps-item:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  background: rgba(16, 185, 129, 0.05);
+  border-color: #10b981;
 }
 
 .vps-item.selected {
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
 }
 
 .vps-item-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex: 1;
 }
 
 .vps-info {
   flex: 1;
+  min-width: 0;
+}
+
+.vps-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.vps-status-dot.connected {
+  background: #3fb950;
+}
+
+.vps-status-dot.offline {
+  background: #f85149;
+}
+
+.vps-status-dot.connecting {
+  background: #d4a574;
+  animation: pulse 2s infinite;
+}
+
+.vps-status-dot.reconnecting {
+  background: #79c0ff;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 .vps-alias {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #1a1a1a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: flex;
+  align-items: center;
 }
 
 .vps-host {
   margin: 0.25rem 0 0 0;
-  font-size: 0.8rem;
-  color: #64748b;
+  font-size: 0.75rem;
+  color: #6e7681;
   font-family: 'Courier New', monospace;
+}
+
+.vps-meta {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  color: #6e7681;
 }
 
 .vps-actions {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.375rem;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.15s ease;
 }
 
 .vps-item:hover .vps-actions {
@@ -106,13 +155,13 @@
 .btn-icon {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: #6e7681;
   cursor: pointer;
   padding: 0.25rem;
-  font-size: 1.1rem;
-  transition: color 0.2s ease;
+  font-size: 0.875rem;
+  transition: color 0.15s ease;
 }
 
 .btn-icon:hover {
-  color: #ef4444;
+  color: #f85149;
 }

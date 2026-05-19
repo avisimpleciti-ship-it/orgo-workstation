@@ -20,6 +20,7 @@ export const useStore = create((set, get) => ({
     selected_vps: null,
     show_add_dialog: false,
     discovery_in_progress: {}, // vps_id → bool
+    activity_events: [], // Recent events for activity feed
   },
 
   // Actions
@@ -95,6 +96,17 @@ export const useStore = create((set, get) => ({
       ui: {
         ...prev.ui,
         discovery_in_progress: { ...prev.ui.discovery_in_progress, [vps_id]: inProgress },
+      },
+    })),
+
+  addActivityEvent: (event) =>
+    set((prev) => ({
+      ui: {
+        ...prev.ui,
+        activity_events: [
+          { ...event, id: Date.now() + Math.random() },
+          ...prev.ui.activity_events,
+        ].slice(0, 50), // Keep last 50 events
       },
     })),
 }));

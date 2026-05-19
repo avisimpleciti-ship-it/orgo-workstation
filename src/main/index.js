@@ -1,6 +1,10 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, Menu } = require('electron');
 const path = require('path');
-const isDev = require('electron-is-dev');
+
+// Always assume dev mode in development - will try localhost:3000 first
+// If that fails, falls back to built app
+const isDev = true;
+
 const SSHManager = require('./ssh-manager');
 const CredentialStore = require('./credential-store');
 const DiscoveryEngine = require('./discovery');
@@ -18,6 +22,7 @@ function createWindow() {
     height: 800,
     minWidth: 800,
     minHeight: 600,
+    frame: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
@@ -32,6 +37,9 @@ function createWindow() {
   }
 
   mainWindow = new BrowserWindow(options);
+
+  // Hide the menu bar
+  Menu.setApplicationMenu(null);
 
   const startUrl = isDev
     ? 'http://localhost:3000'
@@ -279,6 +287,29 @@ ipcMain.handle('get-vps', async (event, { vps_id }) => {
   } catch (error) {
     console.error('get-vps error:', error);
     return { success: false, error: error.message };
+  }
+});
+
+// Window control handlers
+ipcMain.handle('minimize-window', () => {
+  if (mainWindow) {
+    mainWindow.minimize();
+  }
+});
+
+ipcMain.handle('maximize-window', () => {
+  if (mainWindow) {
+    if (mainWindow.isMaximized()) {
+      mainWindow.unmaximize();
+    } else {
+      mainWindow.maximize();
+    }
+  }
+});
+
+ipcMain.handle('close-window', () => {
+  if (mainWindow) {
+    mainWindow.close();
   }
 });
 

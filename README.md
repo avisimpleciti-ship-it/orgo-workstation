@@ -131,3 +131,4 @@ For detailed security & privacy model, see **md.md, Security and Privacy Model**
 **Version**: 1.0  
 **Last Updated**: 2026-05-19  
 **Status**: Architecture validated; ready for Phase 1 implementation
+# orgo-workstation
