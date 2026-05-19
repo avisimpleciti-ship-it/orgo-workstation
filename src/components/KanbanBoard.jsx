@@ -6,7 +6,6 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
-  DragEndEvent,
 } from '@dnd-kit/core';
 import KanbanColumn from './KanbanColumn';
 import './KanbanBoard.css';
@@ -42,9 +41,7 @@ export default function KanbanBoard({ agents, lastSync, onAgentDelete, onRefresh
     return grouped;
   }, [agents]);
 
-  const handleDragEnd = (event: DragEndEvent) => {
-    // In a real app, you would handle state transitions here
-    // For now, we'll just log the drag action
+  const handleDragEnd = (event) => {
     console.log('Drag ended:', event);
   };
 
