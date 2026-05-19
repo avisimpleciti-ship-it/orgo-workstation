@@ -2,16 +2,11 @@ import React, { useState } from 'react';
 import './AddVpsDialog.css';
 
 export default function AddVpsDialog({ onAdd, onCancel }) {
-  const [authMethod, setAuthMethod] = useState('ssh-key');
   const [form, setForm] = useState({
     alias: '',
-    host: '',
-    username: 'orgo',
-    key_path: '',
+    ssh: '',
     password: '',
   });
-  const [testing, setTesting] = useState(false);
-  const [testResult, setTestResult] = useState(null);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -25,224 +20,105 @@ export default function AddVpsDialog({ onAdd, onCancel }) {
 
   const validate = () => {
     const newErrors = {};
-    if (!form.alias.trim()) newErrors.alias = 'Alias is required';
-    if (!form.host.trim()) newErrors.host = 'Host is required';
-    if (!form.username.trim()) newErrors.username = 'Username is required';
+    if (!form.alias.trim()) newErrors.alias = 'Name is required';
+    if (!form.ssh.trim()) newErrors.ssh = 'SSH is required (format: username@ip)';
+    if (!form.password.trim()) newErrors.password = 'Password is required';
 
-    if (authMethod === 'ssh-key') {
-      if (!form.key_path.trim()) newErrors.key_path = 'SSH key path is required';
-    } else {
-      if (!form.password) newErrors.password = 'Password is required';
+    const sshParts = form.ssh.split('@');
+    if (sshParts.length !== 2 || !sshParts[0].trim() || !sshParts[1].trim()) {
+      newErrors.ssh = 'SSH must be in format: username@ip';
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleTestConnection = async () => {
-    if (!validate()) return;
-
-    setTesting(true);
-    setTestResult(null);
-
-    try {
-      const result = await window.electronAPI.testConnection({
-        host: form.host,
-        port: 22,
-        username: form.username,
-        auth_method: authMethod,
-        key_path: authMethod === 'ssh-key' ? form.key_path : '',
-        password: authMethod === 'password' ? form.password : '',
-      });
-
-      setTestResult(result);
-    } catch (error) {
-      setTestResult({ success: false, error: error.message });
-    } finally {
-      setTesting(false);
-    }
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate() || !testResult?.success) {
-      if (!testResult) {
-        setTestResult({ success: false, error: 'Please test connection first' });
-      }
-      return;
-    }
+    if (!validate()) return;
 
     setSubmitting(true);
 
     try {
+      const [username, host] = form.ssh.split('@');
       await onAdd({
         alias: form.alias,
-        host: form.host,
-        port: 22,
-        username: form.username,
-        auth_method: authMethod,
-        key_path: authMethod === 'ssh-key' ? form.key_path : '',
-        password: authMethod === 'password' ? form.password : '',
+        host: host.trim(),
+        username: username.trim(),
+        password: form.password,
+        auth_method: 'password',
       });
-
-      onCancel(); // Close dialog on success
     } catch (error) {
-      setTestResult({ success: false, error: error.message });
+      setErrors({ submit: error.message });
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleOverlayClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onCancel();
-    }
-  };
-
   return (
-    <div className="modal-overlay" onClick={handleOverlayClick}>
-      <div className="modal">
-        <h2>Add Orgo VPS</h2>
+    <div className="modal-overlay" onClick={onCancel}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <h2>Add VPS</h2>
 
         <form onSubmit={handleSubmit}>
-          {/* Connection Details */}
-          <div className="form-section">
-            <h3>Connection Details</h3>
-
-            <div className={`form-group ${errors.alias ? 'error' : ''}`}>
-              <label htmlFor="alias">Alias (Display Name)</label>
-              <input
-                id="alias"
-                name="alias"
-                type="text"
-                placeholder="e.g., prod-cluster"
-                value={form.alias}
-                onChange={handleInputChange}
-              />
-              {errors.alias && <p className="error-message">{errors.alias}</p>}
-            </div>
-
-            <div className={`form-group ${errors.host ? 'error' : ''}`}>
-              <label htmlFor="host">Host / IP Address</label>
-              <input
-                id="host"
-                name="host"
-                type="text"
-                placeholder="e.g., 192.168.1.100"
-                value={form.host}
-                onChange={handleInputChange}
-              />
-              {errors.host && <p className="error-message">{errors.host}</p>}
-            </div>
-
-            <div className={`form-group ${errors.username ? 'error' : ''}`}>
-              <label htmlFor="username">Username</label>
-              <input
-                id="username"
-                name="username"
-                type="text"
-                placeholder="e.g., orgo"
-                value={form.username}
-                onChange={handleInputChange}
-              />
-              {errors.username && <p className="error-message">{errors.username}</p>}
-            </div>
+          <div className="form-group">
+            <label htmlFor="alias">Name</label>
+            <input
+              id="alias"
+              type="text"
+              name="alias"
+              value={form.alias}
+              onChange={handleInputChange}
+              placeholder="e.g., Production Server"
+            />
+            {errors.alias && <span className="error-message">{errors.alias}</span>}
           </div>
 
-          {/* Authentication */}
-          <div className="form-section">
-            <h3>Authentication</h3>
-
-            <div className="form-group">
-              <label>Method</label>
-              <div className="radio-group">
-                <label>
-                  <input
-                    type="radio"
-                    value="ssh-key"
-                    checked={authMethod === 'ssh-key'}
-                    onChange={(e) => setAuthMethod(e.target.value)}
-                  />
-                  SSH Key
-                </label>
-                <label>
-                  <input
-                    type="radio"
-                    value="password"
-                    checked={authMethod === 'password'}
-                    onChange={(e) => setAuthMethod(e.target.value)}
-                  />
-                  Password
-                </label>
-              </div>
-            </div>
-
-            {authMethod === 'ssh-key' ? (
-              <div className={`form-group ${errors.key_path ? 'error' : ''}`}>
-                <label htmlFor="key_path">SSH Key Path</label>
-                <input
-                  id="key_path"
-                  name="key_path"
-                  type="text"
-                  placeholder="e.g., ~/.ssh/orgo-prod"
-                  value={form.key_path}
-                  onChange={handleInputChange}
-                />
-                <small>Full path to your SSH private key</small>
-                {errors.key_path && <p className="error-message">{errors.key_path}</p>}
-              </div>
-            ) : (
-              <div className={`form-group ${errors.password ? 'error' : ''}`}>
-                <label htmlFor="password">Password</label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder="SSH password"
-                  value={form.password}
-                  onChange={handleInputChange}
-                />
-                <small>Your SSH account password</small>
-                {errors.password && <p className="error-message">{errors.password}</p>}
-              </div>
-            )}
+          <div className="form-group">
+            <label htmlFor="ssh">SSH (username@ip)</label>
+            <input
+              id="ssh"
+              type="text"
+              name="ssh"
+              value={form.ssh}
+              onChange={handleInputChange}
+              placeholder="e.g., orgo@192.168.1.100"
+            />
+            {errors.ssh && <span className="error-message">{errors.ssh}</span>}
           </div>
 
-          {/* Test Result */}
-          {testResult && (
-            <div className={`alert ${testResult.success ? 'success' : 'error'}`}>
-              {testResult.success ? '✓ Connection successful!' : `✕ ${testResult.error}`}
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              value={form.password}
+              onChange={handleInputChange}
+              placeholder="SSH password"
+            />
+            {errors.password && <span className="error-message">{errors.password}</span>}
+          </div>
+
+          {errors.submit && (
+            <div className="form-group error">
+              <span className="error-message">{errors.submit}</span>
             </div>
           )}
 
-          {/* Actions */}
           <div className="form-actions">
             <button
               type="button"
               className="btn btn-secondary"
               onClick={onCancel}
-              disabled={testing || submitting}
+              disabled={submitting}
             >
               Cancel
             </button>
             <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={handleTestConnection}
-              disabled={testing || submitting}
-            >
-              {testing ? (
-                <>
-                  <span className="spinner-small"></span> Testing...
-                </>
-              ) : (
-                'Test Connection'
-              )}
-            </button>
-            <button
               type="submit"
               className="btn btn-primary"
-              disabled={testing || submitting || !testResult?.success}
+              disabled={submitting}
             >
               {submitting ? 'Adding...' : 'Add VPS'}
             </button>
