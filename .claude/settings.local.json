@@ -7,7 +7,21 @@
       "Bash(git commit -m 'Phase 1: Initial Electron app structure with SSH manager, discovery engine, and React UI *)",
       "WebFetch(domain:github.com)",
       "Bash(npm run *)",
-      "Bash(curl -s http://localhost:3000)"
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s \"http://localhost:3000\")",
+      "Bash(timeout 5 curl -v http://localhost:3000)",
+      "Bash(npm start *)",
+      "Bash(apt-get update *)",
+      "Bash(apt-get install *)",
+      "Bash(python3 -m pip install pillow)",
+      "Bash(apt-cache search *)",
+      "Bash(python3 *)",
+      "Bash(DISPLAY=:0 xdotool search --name \"Orgo\\\\|Electron\")",
+      "Bash(DISPLAY=:0 xdotool getactivewindow getwindowname)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(pkill -f \"electron.*--no-sandbox\")",
+      "Bash(pkill -9 electron npm concurrently)",
+      "Bash(curl -s http://localhost:3000/static/js/bundle.js)"
     ]
   }
 }

@@ -51,13 +51,19 @@ export default function App() {
       setDiscoveryInProgress(data.vps_id, data.progress);
     };
 
-    window.electronAPI.onVpsStateChanged(handleVpsStateChanged);
-    window.electronAPI.onAgentsDiscovered(handleAgentsDiscovered);
-    window.electronAPI.onDiscoveryProgress(handleDiscoveryProgress);
+    if (window.electronAPI) {
+      window.electronAPI.onVpsStateChanged(handleVpsStateChanged);
+      window.electronAPI.onAgentsDiscovered(handleAgentsDiscovered);
+      window.electronAPI.onDiscoveryProgress(handleDiscoveryProgress);
+    }
   }, [setVpsState, setVpsError, setAgents, setDiscoveryInProgress, vps.list, addActivityEvent]);
 
   const loadVpsList = useCallback(async () => {
     try {
+      if (!window.electronAPI) {
+        console.warn('electronAPI not available yet');
+        return;
+      }
       const result = await window.electronAPI.listVps();
       if (result.success) {
         setVpsList(result.vps_list);
@@ -81,6 +87,10 @@ export default function App() {
     async (vpsId) => {
       if (window.confirm('Are you sure you want to remove this VPS?')) {
         try {
+          if (!window.electronAPI) {
+            console.error('electronAPI not available');
+            return;
+          }
           const result = await window.electronAPI.deleteVps(vpsId);
           if (result.success) {
             removeVps(vpsId);
@@ -97,6 +107,10 @@ export default function App() {
   const handleAddVps = useCallback(
     async (vpsData) => {
       try {
+        if (!window.electronAPI) {
+          alert('Electron API not available');
+          return;
+        }
         const result = await window.electronAPI.addVps(vpsData);
         if (result.success) {
           loadVpsList();
@@ -140,7 +154,7 @@ export default function App() {
                   vps={selectedVps}
                   agents={selectedAgents}
                   isDiscovering={isDiscoveringSelected}
-                  onRefresh={() => window.electronAPI.refreshAgents(ui.selected_vps)}
+                  onRefresh={() => window.electronAPI?.refreshAgents(ui.selected_vps)}
                   onAgentDelete={() => {}}
                 />
               </div>
