@@ -6,7 +6,7 @@ import AddVpsDialog from './components/AddVpsDialog';
 import './App.css';
 
 export default function App() {
-  const { vps, agents, ui, setVpsList, setVpsState, setVpsError, setAgents, selectVps, setDiscoveryInProgress, removeVps } =
+  const { vps, agents, ui, setVpsList, setVpsState, setVpsError, setAgents, selectVps, setDiscoveryInProgress, removeVps, openAddDialog, closeAddDialog } =
     useStore();
 
   // Load VPS list on mount
@@ -118,7 +118,7 @@ export default function App() {
             selectedVpsId={ui.selected_vps}
             onSelect={handleVpsSelect}
             onDelete={handleDeleteVps}
-            onAddClick={() => useStore.setState({ ui: { ...useStore.getState().ui, show_add_dialog: true } })}
+            onAddClick={openAddDialog}
           />
         </aside>
 
@@ -135,7 +135,7 @@ export default function App() {
               <p>Select a VPS or add a new one to get started</p>
               <button
                 className="btn btn-primary"
-                onClick={() => useStore.setState({ ui: { ...useStore.getState().ui, show_add_dialog: true } })}
+                onClick={openAddDialog}
               >
                 Add VPS
               </button>
@@ -147,7 +147,7 @@ export default function App() {
       {ui.show_add_dialog && (
         <AddVpsDialog
           onAdd={handleAddVps}
-          onCancel={() => useStore.setState({ ui: { ...useStore.getState().ui, show_add_dialog: false } })}
+          onCancel={closeAddDialog}
         />
       )}
     </div>
